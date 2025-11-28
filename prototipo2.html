@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">  
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería Viva</title>
+
+  <!-- Tus estilos -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Estilos del reproductor -->
+  <link rel="stylesheet" href="reproductor.css">
+
+</head>
+<body>
+    <div class="traductor" id="traductor">
+    <!-- Aquí se mostrará el menú del traductor de Google -->
+    <div id="google_translate_element"></div>
+  </div>
+
+  <!-- BOTÓN DE MODO LECTURA -->
+  <button id="modoLecturaBtn">Modo Lectura</button>
+
+  <!-- === Video de fondo artístico === -->
+  <video id="videoFondo" autoplay muted loop>
+    <source src="https://media.istockphoto.com/id/1468041732/es/v%C3%ADdeo/cultivo-de-plantas-de-acuarela.mp4?s=mp4-640x640-is&k=20&c=Y5s-ZD1vLufx6ebeNu0T6IrSKkyo4Ww7z7U7kmI6lGs=" type="video/mp4">
+    Tu navegador no soporta el video de fondo.
+  </video>
+
+  <!-- === Canvas de fondo artístico === -->
+  <canvas id="Canvas"></canvas>
+
+  <header>
+    <img src="https://img.freepik.com/vector-premium/galeria-arte-emblema_658131-1.jpg" alt="imagen">
+    <h1 style="font-family: 'italic', sans-serif;">Galería viva</h1>
+  </header>
+
+  <!-- === NAV === -->
+  <nav>
+    <div class="menu">
+      <button onclick="mostrarSeccion('inicio')">Inicio</button>
+    </div>
+
+    <div class="menu">
+      <button>Artistas ▼</button>
+      <div class="menu-content">
+        <a href="#" onclick="mostrarSeccion('músicos')">Músicos</a>
+        <a href="#" onclick="mostrarSeccion('pintores')">Pintores</a>
+      </div>
+    </div>
+
+    <div class="menu">
+      <button>Secciones ▼</button>
+      <div class="menu-content">
+        <a href="#" onclick="mostrarSeccion('pinturas')">Pinturas</a>
+        <a href="#" onclick="mostrarSeccion('música')">Música</a>
+      </div>
+    </div>
+
+    <div class="menu">
+      <button onclick="mostrarSeccion('reproductor')">Reproductor Web</button>
+    </div>
+
+    <div class="menu">
+      <button onclick="mostrarSeccion('voz')">Reconocimiento de Voz</button>
+    </div>
+
+    <div class="menu">
+      <button onclick="mostrarSeccion('nosotros')">Nosotros</button>
+    </div>
+
+    <div class="menu">
+      <button onclick="mostrarSeccion('contacto')">Contacto</button>
+    </div>
+
+  </nav>
+
+  <!-- Contenedor principal con aside izquierdo, main y aside derecho -->
+  <div class="container">
+    <aside class="left-aside">
+      <img src="https://cdn.pixabay.com/photo/2016/02/25/20/47/guitara-1222888_1280.jpg" alt="Imagen izquierda">
+    </aside>
+
+    <main>
+      <section id="inicio" class="seccion activa">
+        <h2>Inicio</h2>
+        <p>Somos una empresa que se dedica a que los artistas puedan enseñar su arte y que llegue a más personas...</p>
+        <img src="https://gatopinto.com/arteyucatan/wp-content/uploads/2023/10/arte-960x720-1-1.png" width="100%">
+      </section>
+
+      <section id="nosotros" class="seccion">
+        <h2>Sobre Nosotros</h2>
+        <p>Galería Viva es una plataforma integral dedicada a promover diferentes formas de arte, desde la pintura y el dibujo hasta la música y el diseño visual. Su misión es brindar un espacio donde artistas emergentes y consolidados puedan mostrar su obra, conectarse con amantes del arte y llegar a una audiencia más amplia. Además de exhibir arte, Galería Viva ofrece herramientas interactivas —como galerías virtuales, reproductores multimedia y reconocimiento de voz para navegar— para hacer que la experiencia de descubrir arte sea accesible, dinámica y atractiva. En definitiva, Galería Viva busca acercar el arte al público, apoyar a los artistas y celebrar la creatividad en todas sus formas.</p>
+      </section>
+
+      
+      <section id="contacto" class="seccion">
+        <h2>Contacto</h2>
+        <p>Puedes escribirnos a <strong>info@ejemplo.com</strong></p>
+        <iframe src="https://www.google.com/maps/embed?pb=!4v1764211711477!6m8!1m7!1sdV9gMUppxKxlPH1A3vLvGQ!2m2!1d21.15190171118186!2d-101.6718879720073!3f42.53904955335897!4f-10.705071265343392!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </section>
+
+      <section id="músicos" class="seccion">
+        <h2>Músicos</h2>
+        <p>Encuentra músicos de distintos géneros como Shakira y Ed Sheeran.</p>
+
+        <h3>🎤Shakira</h3>
+        <p>Shakira Isabel Mebarak Ripoll (nacida en 1977, en Barranquilla, Colombia) es una cantante, compositora, bailarina y productora considerada una de las artistas latinas más influyentes y exitosas del mundo. Desde pequeña mostró talento para la música y la danza, escribiendo su primera canción a los 8 años y firmando su primer contrato discográfico a los 13.
+          Alcanzó fama internacional con su álbum "Pies Descalzos" (1995) y consolidó su éxito con "¿Dónde Están los Ladrones?" (1998). Su transición al mercado anglosajón llegó con el icónico álbum "Laundry Service" (2001), que incluyó éxitos globales como Whenever, Wherever.
+          Conocida por su voz única, sus ritmos que fusionan pop, rock y música latina, y su estilo de baile influenciado por la danza árabe, Shakira ha acumulado numerosos premios, incluyendo Grammy, Latin Grammy, Billboard y muchos más.
+          Además de su carrera musical, es reconocida por su labor humanitaria. En 1997 fundó la Fundación Pies Descalzos, dedicada a la educación infantil en Colombia, y también forma parte de iniciativas globales de UNICEF.
+          Hoy es una figura icónica de la música latina y un símbolo de talento, disciplina y alcance internacional.
+        </p>
+        <img src="https://cdn.pixabay.com/photo/2019/02/06/04/15/singer-3978391_1280.jpg" width="50%">
+
+        <h3>🎸Ed Sheeran</h3>
+        <p>Edward Christopher Sheeran (nacido en 1991 en Halifax, Inglaterra) es un cantante, compositor y productor musical reconocido mundialmente por su estilo que mezcla pop, folk y R&B. Desde joven mostró gran interés por la música y comenzó a tocar la guitarra y a escribir canciones durante su adolescencia.
+          Su gran salto a la fama llegó con su álbum debut “+” (Plus) en 2011, que incluyó éxitos como The A Team y Lego House. Posteriormente, lanzó álbumes como “x” (Multiply) y “÷” (Divide), que contienen varios sencillos populares, como Thinking Out Loud, Shape of You y Perfect.
+          Ed Sheeran es conocido por sus letras emotivas, su voz cálida y sus actuaciones en vivo donde a menudo usa un loop pedal para crear sonidos complejos en solitario. Ha ganado múltiples premios Grammy y es uno de los artistas más vendidos a nivel global.
+          Además de su carrera como solista, ha colaborado con numerosos artistas y ha escrito canciones para otros grandes nombres de la música. Su sencillez y talento lo han convertido en uno de los músicos más influyentes de su generación.
+        </p>
+        <img src="https://m.media-amazon.com/images/M/MV5BODI4NTkxOTkxMV5BMl5BanBnXkFtZTgwMzE0MDEzMTE@._V1_FMjpg_UX1000_.jpg" width="35%">
+      </section>
+
+      <section id="pintores" class="seccion">
+        <h2>Pintores como Frida Kahlo y Vincent van Gogh</h2>
+        <h3>🖌️Frida Kahlo</h3>
+        <p>Frida Kahlo (1907–1954) fue una pintora mexicana reconocida mundialmente por su estilo único, profundamente simbólico y cargado de emociones. Su obra combina elementos del surrealismo, el folklore mexicano y experiencias personales marcadas por el dolor físico y emocional.
+          A los 18 años sufrió un grave accidente de autobús que la dejó con múltiples fracturas y secuelas permanentes. Durante su larga recuperación comenzó a pintar autorretratos, convirtiendo el arte en una forma de expresar su identidad, su cuerpo y sus vivencias.
+          Frida mantuvo una relación intensa y compleja con el pintor Diego Rivera, con quien compartió tanto su vida como su compromiso político y cultural. A lo largo de su carrera creó obras icónicas como Las dos Fridas, La columna rota, Autorretrato con collar de espinas y muchos otros cuadros que reflejan su mundo interior.
+          A pesar de su dolor crónico, Frida dejó un legado enorme en el arte y se convirtió en un símbolo internacional de resistencia, identidad, feminismo y cultura mexicana. Su casa, la “Casa Azul”, hoy es un museo dedicado a su vida y obra.
+        </p>
+        <img src="https://www.biografiasyvidas.com/biografia/k/fotos/kahlo_frida_1.jpg" width="35%">
+
+        <h3>🎨Vincent van Gogh</h3>
+        <p>Un famoso pintor postimpresionista conocido por sus obras vibrantes y emotivas. Vincent van Gogh (1853–1890) fue un pintor neerlandés considerado uno de los artistas más influyentes del arte occidental, a pesar de haber sido poco reconocido en vida. Su obra se caracteriza por colores intensos, pinceladas enérgicas y una profunda carga emocional que reflejaba su manera de ver el mundo.
+          Comenzó a pintar de forma seria alrededor de los 27 años y desarrolló su estilo más conocido durante sus últimos años, especialmente en Francia, donde creó algunas de sus obras maestras como La noche estrellada, Los girasoles, El dormitorio en Arlés y numerosos autorretratos.
+          Van Gogh enfrentó serios problemas de salud mental, lo que lo llevó a internarse voluntariamente en un hospital psiquiátrico en Saint-Rémy. A pesar de estas dificultades, produjo más de 2,000 obras, incluyendo alrededor de 900 pinturas, en apenas una década.
+          Murió en 1890 a los 37 años, dejando un legado artístico que influenció profundamente al expresionismo y el arte moderno. Hoy es reconocido como uno de los genios más grandes de la historia del arte.
+        </p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9b/Vincent_van_Gogh_-_s0273V1962_-_Van_Gogh_Museum.jpg" width="35%">
+      </section>
+
+      <!-- ====================================== -->
+      <!-- ========== CARRUSEL PINTURAS ========= -->
+      <!-- ====================================== -->
+
+      <section id="pinturas" class="seccion">
+        <h2>Algunas obras de Frida Kahlo y Vincent Van Gogh</h2>
+
+        <section class="slide">
+          
+          <input class="slide-open" type="radio" id="slide-1" name="slide" hidden checked>
+          <input class="slide-open" type="radio" id="slide-2" name="slide" hidden>
+          <input class="slide-open" type="radio" id="slide-3" name="slide" hidden>
+          <input class="slide-open" type="radio" id="slide-4" name="slide" hidden>
+          <input class="slide-open" type="radio" id="slide-5" name="slide" hidden>
+          <input class="slide-open" type="radio" id="slide-6" name="slide" hidden>
+          <input class="slide-open" type="radio" id="slide-7" name="slide" hidden>
+          <input class="slide-open" type="radio" id="slide-8" name="slide" hidden>
+          <input class="slide-open" type="radio" id="slide-9" name="slide" hidden>
+          <input class="slide-open" type="radio" id="slide-10" name="slide" hidden>
+
+          <div class="slide-inner">
+            <div class="slide-item"><img src="https://static01.nyt.com/images/2018/05/23/universal/es/KAHLOESPANO2305/KAHLOESPANO2305-superJumbo-v13.png"></div>
+            <div class="slide-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSX2gotM2Me7SpRTM3-KalbJzKi5ytBvU2HAQBiKc_9VA7oBS7_PhoJKRvryekRnsh0_qk0151DJBlguxKzEOPWuB2ku16nzDqSsrLWAgf4Nw&s=10"></div>
+            <div class="slide-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/%22La_noche_estrellada%22_de_Van_gogh.jpg/250px-%22La_noche_estrellada%22_de_Van_gogh.jpg"></div>
+            <div class="slide-item"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b4/Vincent_Willem_van_Gogh_128.jpg"></div>
+            <div class="slide-item"><img src="https://artsdot.com/ADC/Art-ImgScreen-4.nsf/O/A-D3JE6W/$FILE/Frida-kahlo-my-nurse-and-i.Jpg"></div>
+            <div class="slide-item"><img src="https://www.singulart.com/blog/wp-content/uploads/2023/12/the-wounded-deer.jpg"></div>
+            <div class="slide-item"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b2/Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project.jpg"></div>
+            <div class="slide-item"><img src="https://sebastianhidalgosola.com/wp-content/uploads/2024/05/frida-autorr-1.jpg"></div>
+            <div class="slide-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg/500px-Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg"></div>
+            <div class="slide-item"><img src="https://d6isf1yxni2j5.cloudfront.net/large_escena_frida_khalo_01d5dad2e9.jpg"></div>
+          </div>
+
+          <ol class="slide-indicador">
+            <li><label for="slide-1">•</label></li>
+            <li><label for="slide-2">•</label></li>
+            <li><label for="slide-3">•</label></li>
+            <li><label for="slide-4">•</label></li>
+            <li><label for="slide-5">•</label></li>
+            <li><label for="slide-6">•</label></li>
+            <li><label for="slide-7">•</label></li>
+            <li><label for="slide-8">•</label></li>
+            <li><label for="slide-9">•</label></li>
+            <li><label for="slide-10">•</label></li>
+          </ol>
+
+        </section>
+
+      </section>
+
+      <!-- ====================================== -->
+      <!-- ========== CARRUSEL MÚSICA ========= -->
+      <!-- ====================================== -->
+
+      <section id="música" class="seccion">
+        <h2>Música de Shakira y Ed Sheeran</h2>
+
+        <section class="slide">
+          <input class="slide-open" type="radio" id="slide-musica-1" name="slide-musica" hidden checked>
+          <input class="slide-open" type="radio" id="slide-musica-2" name="slide-musica" hidden>
+          <input class="slide-open" type="radio" id="slide-musica-3" name="slide-musica" hidden>
+
+          <div class="slide-inner">
+            <div class="slide-item"><img src="https://i.postimg.cc/T3n3YTmv/descarga.jpg"></div>
+            <div class="slide-item"><img src="https://i.postimg.cc/rFMMQGjt/descarga-(2).jpg"></div>
+            <div class="slide-item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiWrOFQ4SRCsrqTSQLz-bqbE39qwkiZzkOrg&s"></div>
+          </div>
+
+          <ol class="slide-indicador">
+            <li><label for="slide-musica-1">•</label></li>
+            <li><label for="slide-musica-2">•</label></li>
+            <li><label for="slide-musica-3">•</label></li>
+          </ol>
+        </section>
+      </section>
+
+      <!-- ====================================== -->
+      <!-- ========= REPRODUCTOR WEB ===== -->
+      <!-- ====================================== -->
+
+      <section id="reproductor" class="seccion">
+        <h2 style="text-align:center;">Reproductor Web</h2>
+
+        <div class="player-container">
+
+          <h2 class="titulo_reproductor">Reproductor<span>Web</span></          <h2 class="titulo_reproductor">Reproductor<span>Web</span></h2>
+
+          <div class="player-main">
+
+            <img id="cover" class="cover" src="https://i.postimg.cc/hj9yZ51f/descargaaa.jpg">
+
+            <div class="info">
+              <h3 id="song-title">Golden Strings</h3>
+              <p id="song-artist">Ed Sheeran</p>
+            </div>
+          </div>
+
+          <div class="playlist">
+            <div class="track" onclick="playSong(0)">
+              <img src="https://i.postimg.cc/QCdQg462/images.jpg">
+              <div>
+                <p>Latidos del Sol</p>
+                <small>Shakira</small>
+              </div>
+            </div>
+
+            <div class="track" onclick="playSong(1)">
+              <img src="https://i.postimg.cc/FFYgKqLp/descarga-(3).jpg">
+              <div>
+                <p>Caminos de Luz</p>
+                <small>Shakira</small>
+              </div>
+            </div>
+
+            <div class="track" onclick="playSong(2)">
+              <img src="https://i.postimg.cc/SQcRVf0G/descarga-(4).jpg">
+              <div>
+                <p>Golden Strings</p>
+                <small>Ed Sheeran</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button onclick="togglePlay()" id="play-btn">⏯</button>
+            <span id="current-time">0:00</span>
+
+            <input type="range" id="seek" value="0" min="0" max="100">
+
+            <span id="duration">0:00</span>
+            <input type="range" id="volume" min="0" max="1" step="0.01">
+          </div>
+
+        </div>
+
+        <audio id="audio"></audio>
+
+        <!-- script del reproductor -->
+        <script src="reproductor.js"></script>
+
+      </section>
+
+      <!-- ============================================= -->
+      <!-- ========= RECONOCIMIENTO DE VOZ ============= -->
+      <!-- ============================================= -->
+
+      <section id="voz" class="seccion">
+        <h2 style="text-align:center;">Reconocimiento de Voz</h2>
+
+        <div style="text-align:center; margin:20px auto;">
+          <button id="start-btn"
+            style="background: linear-gradient(90deg, #D500F9, #AA00FF);
+            border:none; color:white; padding:12px 25px;
+            font-size:1.1rem; border-radius:30px; cursor:pointer;">
+            Empezar a hablar
+          </button>
+
+          <p id="transcription"
+            style="margin-top:25px;background:rgba(0,0,0,0.4);
+            border-radius:12px;padding:18px;width:90%;max-width:500px;
+            text-align:center;font-size:1.2rem;color:white;margin:auto;">
+            Aquí aparecerá lo que dices...
+          </p>
+        </div>
+    </main>
+
+    <aside class="right-aside"><img src="https://cdn.pixabay.com/photo/2022/03/09/21/40/song-7058726_1280.jpg" alt="Imagen derecha"> 
+    </aside>
+
+  </div> <!-- Cierre del contenedor .container -->
+
+  <script src="script.js"></script>
+
+  <script>
+  const botonLectura = document.getElementById('modoLecturaBtn');
+  botonLectura.addEventListener('click', () => {
+    document.body.classList.toggle('modo-lectura');
+    botonLectura.textContent =
+      document.body.classList.contains('modo-lectura')
+        ? 'Modo Normal'
+        : 'Modo Lectura';
+  });
+  </script>
+
+  <!-- RECONOCIMIENTO DE VOZ -->  
+  <script src="voz.js"></script>
+<script type="text/javascript">
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'es',  // Idioma original de la página (español, según tu código)
+      includedLanguages: 'es,en,fr,de,it,pt',  // Idiomas disponibles (opcional, personalízalo)
+      layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+    }, 'google_translate_element');
+  }
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>

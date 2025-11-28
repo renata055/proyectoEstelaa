@@ -1,0 +1,529 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #3d2300;
+  overflow-x: hidden;
+}
+
+/* --- Video de fondo artístico --- */
+#videoFondo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+/* --- Canvas de Fondo --- */
+#Canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+header {
+  background-color: #f3c993;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+header img {
+  width: 100px;
+  height: auto;
+  margin-right: 1rem;
+}
+
+header h1 {
+  flex: 1;
+  text-align: left;
+  color: #97774d;
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+nav {
+  background-color: #ad8d5d;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.5rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+.menu {
+  position: relative;
+  display: inline-block;
+}
+
+.menu button {
+  background-color: #ada281;
+  color: white;
+  padding: 0.7rem 1rem;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  border-radius: 0.5rem;
+}
+
+.menu button:hover {
+  background-color: #796d46;
+}
+
+.menu-content {
+  display: none;
+  position: absolute;
+  background-color: #a58e6c;
+  min-width: 180px;
+  box-shadow: 0px 8px 16px rgba(255, 102, 0, 0.2);
+  border-radius: 0.5rem;
+  z-index: 3;
+}
+
+.menu-content a {
+  color: #d3bb98;
+  padding: 0.8rem 1rem;
+  display: block;
+  text-decoration: none;
+}
+
+.menu-content a:hover {
+  background-color: #e5e7eb;
+}
+
+.menu:hover .menu-content {
+  display: block;
+}
+
+main {
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.seccion {
+  display: none;
+  background-color: rgba(243, 212, 170, 0.9);
+  padding: 5rem;
+  margin: 1rem auto;
+  border-radius: 1rem;
+  box-shadow: 0 2px 10px rgba(255, 0, 0, 0.1);
+  max-width: 600px;
+}
+
+.seccion.activa {
+  display: block;
+}
+
+/* Fondo artístico solo para Inicio */
+#inicio {
+  background-image: url('https://media.istockphoto.com/id/1333806077/es/vector/formas-geom%C3%A9tricas-irregulares-pintura-de-ilustraci%C3%B3n-abstracta-obra-de-arte-no-figurativa.jpg?s=612x612&w=0&k=20&c=gDENk6puE-qX5rMIaC13DTVYg_dTvdnkVKbkw4xmlzk=');
+  background-size: cover;
+  background-position: center;
+  color: #4a3b2c;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+}
+
+#inicio h2, 
+#inicio p {
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+/* Estilos del carrusel (del segundo código, adaptado) */
+.slide {
+  position: relative;
+  box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.64);
+  margin: 50px auto;
+  overflow: visible;
+  width: 400px;
+  height: 350px;
+  perspective: 1000px;
+}
+
+.slide-inner {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease-out;
+  transform-style: preserve-3d;
+}
+
+.slide-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease-out, z-index 0.6s step-end;
+  opacity: 0.5;
+}
+
+.slide-item img {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border: 2px solid white;
+}
+
+/* Transformaciones para "pinturas" (10 slides) */
+#slide-1:checked ~ .slide-inner .slide-item:nth-child(1) { transform: translateX(0) scale(1.1); z-index: 10; opacity: 1; }
+#slide-1:checked ~ .slide-inner .slide-item:nth-child(2) { transform: translateX(100%) scale(0.9); z-index: 5; }
+#slide-1:checked ~ .slide-inner .slide-item:nth-child(10) { transform: translateX(-100%) scale(0.9); z-index: 5; }
+
+#slide-2:checked ~ .slide-inner .slide-item:nth-child(2) { transform: translateX(0) scale(1.1); z-index: 10; opacity: 1; }
+#slide-2:checked ~ .slide-inner .slide-item:nth-child(1) { transform: translateX(-100%) scale(0.9); z-index: 5; }
+#slide-2:checked ~ .slide-inner .slide-item:nth-child(3) { transform: translateX(100%) scale(0.9); z-index: 5; }
+
+#slide-3:checked ~ .slide-inner .slide-item:nth-child(3) { transform: translateX(0) scale(1.1); z-index: 10; opacity: 1; }
+#slide-3:checked ~ .slide-inner .slide-item:nth-child(2) { transform: translateX(-100%) scale(0.9); z-index: 5; }
+#slide-3:checked ~ .slide-inner .slide-item:nth-child(4) { transform: translateX(100%) scale(0.9); z-index: 5; }
+
+#slide-4:checked ~ .slide-inner .slide-item:nth-child(4) { transform: translateX(0) scale(1.1); z-index: 10; opacity: 1; }
+#slide-4:checked ~ .slide-inner .slide-item:nth-child(3) { transform: translateX(-100%) scale(0.9); z-index: 5; }
+#slide-4:checked ~ .slide-inner .slide-item:nth-child(5) { transform: translateX(100%) scale(0.9); z-index: 5; }
+
+#slide-5:checked ~ .slide-inner .slide-item:nth-child(5) { transform: translateX(0) scale(1.1); z-index: 10; opacity: 1; }
+#slide-5:checked ~ .slide-inner .slide-item:nth-child(4) { transform: translateX(-100%) scale(0.9); z-index: 5; }
+#slide-5:checked ~ .slide-inner .slide-item:nth-child(6) { transform: translateX(100%) scale(0.9); z-index: 5; }
+
+#slide-6:checked ~ .slide-inner .slide-item:nth-child(6) { transform: translateX(0) scale(1.1); z-index: 10; opacity: 1; }
+#slide-6:checked ~ .slide-inner .slide-item:nth-child(5) { transform: translateX(-100%) scale(0.9); z-index: 5; }
+#slide-6:checked ~ .slide-inner .slide-item:nth-child(7) { transform: translateX(100%) scale(0.9); z-index: 5; }
+
+#slide-7:checked ~ .slide-inner .slide-item:nth-child(7) { transform: translateX(0) scale(1.1); z-index: 10; opacity: 1; }
+#slide-7:checked ~ .slide-inner .slide-item:nth-child(6) { transform: translateX(-100%) scale(0.9); z-index: 5; }
+#slide-7:checked ~ .slide-inner .slide-item:nth-child(8) { transform: translateX(100%) scale(0.9); z-index: 5; }
+
+#slide-8:checked ~ .slide-inner .slide-item:nth-child(8) { transform: translateX(0) scale(1.1); z-index: 10; opacity: 1; }
+#slide-8:checked ~ .slide-inner .slide-item:nth-child(7) { transform: translateX(-100%) scale(0.9); z-index: 5; }
+#slide-8:checked ~ .slide-inner .slide-item:nth-child(9) { transform: translateX(100%) scale(0.9); z-index: 5; }
+
+#slide-9:checked ~ .slide-inner .slide-item:nth-child(9) { transform: translateX(0) scale(1.1); z-index: 10; opacity: 1; }
+#slide-9:checked ~ .slide-inner .slide-item:nth-child(8) { transform: translateX(-100%) scale(0.9); z-index: 5; }
+#slide-9:checked ~ .slide-inner .slide-item:nth-child(10) { transform: translateX(100%) scale(0.9); z-index: 5; }
+
+#slide-10:checked ~ .slide-inner .slide-item:nth-child(10) { transform: translateX(0) scale(1.1); z-index: 10; opacity: 1; }
+#slide-10:checked ~ .slide-inner .slide-item:nth-child(9) { transform: translateX(-100%) scale(0.9); z-index: 5; }
+#slide-10:checked ~ .slide-inner .slide-item:nth-child(1) { transform: translateX(100%) scale(0.9); z-index: 5; }
+
+/* Transformaciones para "música" (3 slides) */
+#slide-musica-1:checked ~ .slide-inner .slide-item:nth-child(1) { transform: translateX(0) scale(1.1); z-index: 10; opacity: 1; }
+#slide-musica-1:checked ~ .slide-inner .slide-item:nth-child(2) { transform: translateX(100%) scale(0.9); z-index: 5; }
+#slide-musica-1:checked ~ .slide-inner .slide-item:nth-child(3) { transform: translateX(-100%) scale(0.9); z-index: 5; }
+
+#slide-musica-2:checked ~ .slide-inner .slide-item:nth-child(2) { transform: translateX(0) scale(1.1); z-index: 10; opacity: 1; }
+#slide-musica-2:checked ~ .slide-inner .slide-item:nth-child(1) { transform: translateX(-100%) scale(0.9); z-index: 5; }
+#slide-musica-2:checked ~ .slide-inner .slide-item:nth-child(3) { transform: translateX(100%) scale(0.9); z-index: 5; }
+
+#slide-musica-3:checked ~ .slide-inner .slide-item:nth-child(3) { transform: translateX(0) scale(1.1); z-index: 10; opacity: 1; }
+#slide-musica-3:checked ~ .slide-inner .slide-item:nth-child(2) { transform: translateX(-100%) scale(0.9); z-index: 5; }
+#slide-musica-3:checked ~ .slide-inner .slide-item:nth-child(1) { transform: translateX(100%) scale(0.9); z-index: 5; }
+
+.slide-open { display: none; }
+
+.slide-controls-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 99;
+}
+
+.slide-control {
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  display: none;
+  font-size: 40px;
+  height: 60px;
+  line-height: 55px;
+  position: absolute;
+  top: 50%;
+  transform: translate(0, -50%);
+  text-align: center;
+  width: 60px;
+  z-index: 15;
+  pointer-events: auto;
+}
+
+.slide-control.prev { left: 20px; }
+.slide-control.next { right: 20px; }
+
+.slide-control:hover {
+  background: rgba(0, 0, 0, 0.8);
+  color: #aaaaaa;
+}
+
+.slide-indicador {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  bottom: -40px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 10;
+}
+
+.slide-indicador li { display: inline-block; margin: 0 5px; }
+.slide-circulo { color: #828282; cursor: pointer; display: block; font-size: 35px; }
+.slide-circulo:hover { color: #aaaaaa; }
+
+#slide-1:checked ~ .control-1 ~ .slide-indicador li:nth-child(1) .slide-circulo,
+#slide-2:checked ~ .control-2 ~ .slide-indicador li:nth-child(2) .slide-circulo,
+#slide-3:checked ~ .control-3 ~ .slide-indicador li:nth-child(3) .slide-circulo,
+#slide-4:checked ~ .control-4 ~ .slide-indicador li:nth-child(4) .slide-circulo,
+#slide-5:checked ~ .control-5 ~ .slide-indicador li:nth-child(5) .slide-circulo,
+#slide-6:checked ~ .control-6 ~ .slide-indicador li:nth-child(6) .slide-circulo,
+#slide-7:checked ~ .control-7 ~ .slide-indicador li:nth-child(7) .slide-circulo,
+#slide-8:checked ~ .control-8 ~ .slide-indicador li:nth-child(8) .slide-circulo,
+#slide-9:checked ~ .control-9 ~ .slide-indicador li:nth-child(9) .slide-circulo,
+#slide-10:checked ~ .control-10 ~ .slide-indicador li:nth-child(10) .slide-circulo,
+#slide-musica-1:checked ~ .control-musica-1 ~ .slide-indicador li:nth-child(1) .slide-circulo,
+#slide-musica-2:checked ~ .control-musica-2 ~ .slide-indicador li:nth-child(2) .slide-circulo,
+#slide-musica-3:checked ~ .control-musica-3 ~ .slide-indicador li:nth-child(3) .slide-circulo {
+  color: #428bca;
+}
+
+/* ============================
+  ESTILOS DEL MODO LECTURA
+   ============================ */
+
+body.modo-lectura {
+  background: #f2eecb !important;
+  color: #111 !important;
+  font-size: 20px !important;
+  line-height: 1.7;
+  font-family: "Georgia", serif !important;
+}
+
+body.modo-lectura img {
+  border-radius: 6px;
+  box-shadow: 0 0 10px lightsalmon;
+}
+
+body.modo-lectura p,
+body.modo-lectura h2,
+body.modo-lectura h3 {
+  max-width: 900px;
+  margin: auto;
+}
+
+/* BOTÓN FLOTANTE DE MODO LECTURA */
+#modoLecturaBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 18px;
+  background: #222;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  z-index: 9999;
+  font-size: 16px;
+}
+
+#modoLecturaBtn:hover {
+  background: #444;
+}
+
+/* ============================
+  FIN ESTILOS DEL MODO LECTURA
+   ============================ */
+
+.player-container {
+  width: 80%;
+  max-width: 750px;
+  margin: auto;
+  padding: 25px;
+  background: rgba(0,0,0,0.65);
+  border-radius: 20px;
+  box-shadow: 0 0 18px rgba(0,0,0,0.7);
+  text-align: center;
+  color: white;
+}
+
+.titulo_reproductor {
+  font-size: 28px;
+  color: #00ff80;
+  text-align: center;
+}
+
+.titulo_reproductor span {
+  color: #fff;
+}
+
+.player-main {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px;
+  background: rgba(0,0,0,0.4);
+  border-radius: 12px;
+}
+
+.cover {
+  width: 120px;
+  height: 120px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.playlist {
+  margin-top: 20px;
+  background: rgba(0,0,0,0.5);
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.track:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.track img {
+  width: 50px;
+  border-radius: 8px;
+}
+
+.controls {
+  margin-top: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+#seek {
+  width: 50%;
+}
+
+#volume {
+  width: 80px;
+}
+
+/* ============================
+  NUEVOS ESTILOS PARA LOS ASIDES
+   ============================ */
+
+/* Contenedor principal para layout de 3 columnas */
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  z-index: 1;
+  min-height: 100vh; /* Asegurar que el contenedor ocupe al menos toda la altura de la ventana */
+}
+
+/* Aside izquierdo */
+.left-aside {
+  flex: 0 0 250px; /* Ancho fijo de 200px */
+  padding: 1rem;
+  background-color: rgba(255, 255, 255, 0.1); /* Fondo semi-transparente para visibilidad */
+  border-radius: 8px;
+  margin-right: 1rem;
+  text-align: center;
+  height: 100vh; /* Altura completa de la ventana */
+  overflow: hidden; /* Evitar que el contenido sobresalga */
+}
+
+/* Main (contenido principal) */
+main {
+  flex: 1; /* Ocupa el espacio restante */
+  padding: 2rem;
+  text-align: center;
+}
+
+/* Aside derecho */
+.right-aside {
+  flex: 0 0 250px; /* Ancho fijo de 350px */
+  padding: 1rem;
+  background-color: rgba(255, 255, 255, 0.1); /* Fondo semi-transparente para visibilidad */
+  border-radius: 8px;
+  margin-left: 1rem;
+  text-align: center;
+  height: 100vh; /* Altura completa de la ventana */
+  overflow: hidden; /* Evitar que el contenido sobresalga */
+}
+
+/* Estilos para las imágenes dentro de los asides */
+.left-aside img {
+  width: 100%; /* Ocupa todo el ancho del aside (200px) */
+  height: 100%; /* Ocupa toda la altura del aside (100vh) */
+  object-fit: cover; /* Cubre el área sin deformarse, ajustando proporciones */
+  border-radius: 8px; /* Opcional: para que coincida con el border-radius del aside */
+  display: block; /* Evitar espacios extra */
+}
+.right-aside img {
+  width: 100%; /* Ocupa todo el ancho del aside (200px) */
+  height: 100%; /* Ocupa toda la altura del aside (100vh) */
+  object-fit: cover; /* Cubre el área sin deformarse, ajustando proporciones */
+  border-radius: 8px; /* Opcional: para que coincida con el border-radius del aside */
+  display: block; /* Evitar espacios extra */
+}
+
+/* Media query para pantallas pequeñas: ocultar asides */
+@media (max-width: 1200px) {
+  .left-aside,
+  .right-aside {
+    display: none; /* Ocultar asides en móviles */
+  }
+
+  .container {
+    flex-direction: column; /* Cambiar a columna en móviles para que main ocupe todo */
+  }
+
+  main {
+    padding: 1rem; /* Reducir padding en móviles */
+  }
+}
+
+/* ============================
+  FIN NUEVOS ESTILOS PARA LOS ASIDES
+   ============================ */
+   /* Estilos de el traductor */
+       /* === Traductor === */
+    .traductor {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      background-color: #ffffff;
+      border: 1px solid #000000;
+      padding: 8px 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      z-index: 9999;
+      transition: transform 0.2s ease;
+    }
+
+    .traductor:hover {
+      transform: scale(1.05);
+    }
